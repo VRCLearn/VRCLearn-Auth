@@ -64,4 +64,4 @@ jobs:
                   GH_REPO: ${{ github.repository }}
               run: |
                   node scripts/pack-release.mjs --tag "$RELEASE_TAG"
-                  gh release create "$RELEASE_TAG" --draft --verify-tag --title "$RELEASE_TAG" --notes-file work/releases/*/release-notes.md work/releases/*/loginflare-*.tar.gz work/releases/*/SHA256SUMS work/releases/*/provenance.json
+                  gh release create "$RELEASE_TAG" --draft --verify-tag --title "VRCLearn Auth ${RELEASE_TAG#v}" --notes-file work/releases/*/release-notes.md work/releases/*/loginflare-*.tar.gz work/releases/*/SHA256SUMS work/releases/*/provenance.json

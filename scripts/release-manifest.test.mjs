@@ -38,7 +38,7 @@ test('release gate validates upgrade approvals and packages exact version notes 
     assert.throws(() => pack(['--check', '--tag', 'v9.9.9']), /tag and manifest version differ/);
     const root = mkdtempSync(resolve(tmpdir(), 'loginflare-package-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
-    writeFileSync(resolve(root, 'CHANGELOG.md'), '## Unreleased\n\n## 0.2.0\n\nTarget changes.\n\n## 0.1.0\n\nOld changes.\n');
+    writeFileSync(resolve(root, 'CHANGELOG.md'), '## [Unreleased]\n\n## [0.2.0] - 2026-11-21\n\nTarget changes.\n\n## 0.1.0\n\nOld changes.\n');
     writeFileSync(resolve(root, 'package.json'), '{"version":"0.2.0"}\n');
     const output = resolve(root, 'output');
     const artifact = packageSource(root, ['CHANGELOG.md', 'package.json'], output, '0.2.0', '1'.repeat(40));

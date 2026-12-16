@@ -12,10 +12,21 @@ function git(args) {
     return result.stdout.trim();
 }
 
+function releaseNotes(directory, version) {
+    const log = readFileSync(resolve(directory, 'CHANGELOG.md'), 'utf8').replaceAll('\r\n', '\n');
+    const entries = log.split(/^## /m).slice(1).filter(entry => entry.startsWith(`[${version}] - `));
+    if (entries.length !== 1) throw new Error('Expected one dated release entry.');
+    const [header, ...lines] = entries[0].split('\n');
+    const date = header.split(' - ')[1];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date) throw new Error('Invalid release date.');
+    const notes = lines.join('\n').split(/^\[[^\]\n]+\]: /m)[0].trim();
+    if (!/^(?!#)\S/m.test(notes)) throw new Error('The target version needs nonempty release notes.');
+    return notes;
+}
+
 export function checkRelease(directory = root) {
     const { manifest, bundle, online } = loadRelease(directory);
-    const notes = readFileSync(resolve(directory, 'CHANGELOG.md'), 'utf8');
-    if (!notes.includes(`## ${manifest.version}\n`) && !notes.includes(`## ${manifest.version}\r\n`)) throw new Error('The target version needs release notes.');
+    releaseNotes(directory, manifest.version);
     for (const doc of ['docs/upgrading.md', 'docs/upgrading.zh-CN.md']) {
         if (!readFileSync(resolve(directory, doc), 'utf8').includes(manifest.version)) throw new Error(`${doc} must document the target version.`);
     }
@@ -44,9 +55,7 @@ export function packageSource(directory, files, output, version, commit) {
     const digest = createHash('sha256').update(readFileSync(artifact)).digest('hex');
     writeFileSync(resolve(output, 'SHA256SUMS'), `${digest}  ${name}\n`);
     writeFileSync(resolve(output, 'provenance.json'), JSON.stringify({ format: 1, version, commit, artifact: name, sha256: digest }, null, 4) + '\n');
-    const changelog = readFileSync(resolve(directory, 'CHANGELOG.md'), 'utf8').replaceAll('\r\n', '\n');
-    const notes = changelog.split(`## ${version}\n`)[1]?.split('\n## ')[0]?.trim();
-    if (!notes) throw new Error('The target version needs nonempty release notes.');
+    const notes = releaseNotes(directory, version);
     writeFileSync(resolve(output, 'release-notes.md'), notes + '\n');
     return artifact;
 }

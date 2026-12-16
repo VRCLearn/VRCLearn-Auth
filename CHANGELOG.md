@@ -1,19 +1,27 @@
 # Changelog
 
-## Unreleased
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.1.2
+## [Unreleased]
+
+## [0.1.2] - 2026-11-20
+
+### Changed
 
 - Keep browser extension prompts and the rest of the page interactive while Loginflare dialogs are open. This includes passkey registration, confirmation dialogs and image cropping.
 - Keep dialogs, application menus and the account switcher open when users click outside them.
 - This release adds no database migrations.
 
-## 0.1.1
+## [0.1.1] - 2026-11-19
+
+### Changed
 
 - Create downstream upgrade commits as `github-actions[bot]` with GitHub's Verified signature. Verify the commit's signature, source tree, and downstream parent before opening or reusing the upgrade PR.
 - Installations on 0.1.0 can use a maintainer-signed review branch to adopt the updated workflow code before using bot-signed upgrades. This release adds no database migrations.
 
-## 0.1.0
+## [0.1.0] - 2026-11-19
+
+### Added
 
 - Use the same release build for the Cloudflare deployment button and explicit production builds. Complete first-admin setup through the installation page.
 - Show published updates in the admin console. A downstream maintainer can run the GitHub workflow to prepare a reviewable pull request from a fixed release tag, preserving downstream files and migration history.
