@@ -82,7 +82,7 @@
         "oidc-client-ts": "3.5.0",
         "openid-client": "6.8.8",
         "typescript": "7.0.2",
-        "vite": "8.3.5",
+        "vite": "8.3.7",
         "vitest": "5.0.5",
         "wrangler": "4.152.0"
     },
